@@ -98,7 +98,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       },
     });
 
-    // Create Shopify product with bundle data in metafields
+    // Do not create a Shopify product by default. Keep bundle in app DB only.
     const result = await createOrUpdateBundleProduct(admin, {
       bundleId: bundle.id,
       name,
@@ -111,14 +111,17 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       startDate: startDate || null,
       endDate: endDate || null,
       existingProductGid: bundle.bundleProductGid || null,
-    });
+    }, { createProduct: false, syncToShopMetafield: true, syncToVariants: true });
 
-    await db.bundle.update({
-      where: { id: bundle.id },
-      data: { bundleProductGid: result.productGid },
-    });
+    // If a Shopify product GID was returned (only when createProduct=true), update DB. Otherwise leave empty.
+    if (result.productGid) {
+      await db.bundle.update({
+        where: { id: bundle.id },
+        data: { bundleProductGid: result.productGid },
+      });
+    }
 
-    if (result.success && result.productGid) {
+    if (result.productGid) {
       // Upload image to Product if we have imageUrl
       if (image) {
         try {
@@ -173,12 +176,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         where: { id: bundle.id },
         data: { bundleProductGid: result.productGid },
       });
-    } else {
+    } else if (!result.success) {
+      // Only log when an actual failure occurred. If createProduct was false we get success=true with no productGid and should not log an error.
       console.error(
         "[Bundle Create]  Failed to create Shopify product:",
         result.error,
       );
-    }
+    } // otherwise: createProduct was false and it's expected no product was returned
 
     return redirect("/app");
   } catch (error) {

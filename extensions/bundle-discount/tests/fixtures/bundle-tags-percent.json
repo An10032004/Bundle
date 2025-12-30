@@ -1,0 +1,62 @@
+{
+  "payload": {
+    "export": "run",
+    "target": "purchase.product-discount.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid:\/\/shopify\/CartLine\/0",
+            "quantity": 1,
+            "isBundle": null,
+            "bundleId": null,
+            "bundleName": null,
+            "bundleDiscountValue": { "value": "10" },
+            "bundleDiscountType": { "value": "percentage" },
+            "cost": {
+              "amountPerQuantity": { "amount": "100.00" }
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid:\/\/shopify\/ProductVariant\/111",
+              "metafield": {
+                "value": "{ \"bundleId\": \"bundle-1\", \"discountValue\": 10, \"discountType\": \"percentage\" }"
+              }
+            }
+          },
+          {
+            "id": "gid:\/\/shopify\/CartLine\/1",
+            "quantity": 1,
+            "isBundle": null,
+            "bundleId": null,
+            "bundleName": null,
+            "bundleDiscountValue": { "value": "10" },
+            "bundleDiscountType": { "value": "percentage" },
+            "cost": {
+              "amountPerQuantity": { "amount": "100.00" }
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid:\/\/shopify\/ProductVariant\/222",
+              "metafield": null,
+              "product": { "tags": ["bundle:bundle-1"] }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "discountApplicationStrategy": "ALL",
+      "discounts": [
+        {
+          "targets": [ { "cartLine": { "id": "gid:\/\/shopify\/CartLine\/0" } } ],
+          "value": { "percentage": { "value": 10 } }
+        },
+        {
+          "targets": [ { "cartLine": { "id": "gid:\/\/shopify\/CartLine\/1" } } ],
+          "value": { "percentage": { "value": 10 } }
+        }
+      ]
+    }
+  }
+}

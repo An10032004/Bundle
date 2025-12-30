@@ -7,6 +7,7 @@ interface BundleGroup {
   bundleId: string;
   discountAmount: number;
   discountType: "fixed" | "percentage";
+  unitSize?: number;
   lines: Line[];
 }
 
@@ -21,87 +22,120 @@ export function run(input: RunInput): FunctionRunResult {
   const discounts: FunctionRunResult["discounts"] = [];
   const bundleGroups = new Map<string, BundleGroup>();
 
-  // STEP 1: Gom line theo _bundle_id
+// STEP 1: Gom line theo _bundle_id + _bundle_instance_id (nếu có)
 
-  for (const line of input.cart.lines) {
-    if (!isBundleLine(line)) continue;
 
-    let bundleId =
-      getAttribute(line, "_bundle_id") ?? getAttribute(line, "bundle_id");
-    if (!bundleId) {
-      const meta = getMerchBundleMeta(line);
-      bundleId =
-        getAttribute(line, "bundle_name") ??
-        getAttribute(line, "_bundle_name") ??
-        meta?.bundleId ??
-        meta?.bundle_id ??
-        meta?.bundleName ??
-        meta?.bundle_name ??
-        null;
-    }
-    if (!bundleId) continue;
+for (const line of input.cart.lines) {
+  if (!isBundleLine(line)) continue;
 
-    const perLineDiscountAmount = Number(
-      getAttribute(line, "_bundle_discount_value") ?? 0,
-    );
-    const perLineDiscountType =
-      getAttribute(line, "_bundle_discount_type") === "fixed"
-        ? "fixed"
-        : "percentage";
+  let bundleId =
+    getAttribute(line, "_bundle_id") ?? getAttribute(line, "bundle_id");
 
-    if (!bundleGroups.has(bundleId)) {
-      bundleGroups.set(bundleId, {
-        bundleId,
-        discountAmount: perLineDiscountAmount,
-        discountType: perLineDiscountType,
-        lines: [],
-      });
-    } else {
-      const bg = bundleGroups.get(bundleId)!;
-      if (bg.discountType === perLineDiscountType) {
-        bg.discountAmount = Math.max(bg.discountAmount, perLineDiscountAmount);
-      } else if (perLineDiscountType === "percentage") {
-        bg.discountType = "percentage";
-        bg.discountAmount = Math.max(bg.discountAmount, perLineDiscountAmount);
-      }
-    }
-
-    bundleGroups.get(bundleId)!.lines.push(line);
+  if (!bundleId) {
+    const meta = getMerchBundleMeta(line);
+    bundleId =
+      getAttribute(line, "bundle_name") ??
+      getAttribute(line, "_bundle_name") ??
+      meta?.bundleId ??
+      meta?.bundle_id ??
+      meta?.bundleName ??
+      meta?.bundle_name ??
+      null;
   }
+  if (!bundleId) continue;
+
+  // Lấy instanceId (mỗi lần add bundle khác nhau)
+  const instanceId =
+    getAttribute(line, "_bundle_instance_id") ??
+    getAttribute(line, "bundle_instance_id") ??
+    "";
+
+  // Dùng bundleId + instanceId làm key group
+  const groupKey = instanceId ? `${bundleId}::${instanceId}` : bundleId;
+
+  const perLineDiscountAmount = Number(
+    getAttribute(line, "_bundle_discount_value") ?? 0,
+  );
+  const perLineDiscountType =
+    getAttribute(line, "_bundle_discount_type") === "fixed"
+      ? "fixed"
+      : "percentage";
+
+  const metaForUnit = getMerchBundleMeta(line);
+  const unitSizeFromAttr = Number(
+    getAttribute(line, "_bundle_unit_size") ??
+      getAttribute(line, "bundle_unit_size") ??
+      (metaForUnit?.unitSize ?? metaForUnit?.bundleSize ?? null) ??
+      NaN,
+  );
+  const unitSize =
+    !isNaN(unitSizeFromAttr) && unitSizeFromAttr > 0
+      ? unitSizeFromAttr
+      : undefined;
+
+  if (!bundleGroups.has(groupKey)) {
+    bundleGroups.set(groupKey, {
+      bundleId,
+      discountAmount: perLineDiscountAmount,
+      discountType: perLineDiscountType,
+      unitSize,
+      lines: [],
+    });
+  } else {
+    const bg = bundleGroups.get(groupKey)!;
+    if (bg.discountType === perLineDiscountType) {
+      bg.discountAmount = Math.max(bg.discountAmount, perLineDiscountAmount);
+    } else if (perLineDiscountType === "percentage") {
+      bg.discountType = "percentage";
+      bg.discountAmount = Math.max(bg.discountAmount, perLineDiscountAmount);
+    }
+    if (!bg.unitSize && unitSize) {
+      bg.unitSize = unitSize;
+    }
+  }
+
+  bundleGroups.get(groupKey)!.lines.push(line);
+}
 
   // STEP 2: Áp discount
 
-  for (const bundle of bundleGroups.values()) {
-    if (bundle.discountAmount <= 0) continue;
+ // STEP 2: Áp discount cho TẤT CẢ quantity trong từng nhóm bundle
 
-    for (const line of bundle.lines) {
-      let value;
+for (const bundle of bundleGroups.values()) {
+  if (bundle.discountAmount <= 0) continue;
 
-      if (bundle.discountType === "percentage") {
-        value = {
-          percentage: {
-            value: bundle.discountAmount,
-          },
-        };
-      } else {
-        const quantity = line.quantity ?? 1;
-        const discountValue = bundle.discountAmount * quantity;
+  for (const line of bundle.lines) {
+    const lineQty = line.quantity ?? 1;
+    if (lineQty <= 0) continue;
 
-        if (discountValue <= 0) continue;
+    // Giá 1 đơn vị, từ cost.amountPerQuantity.amount
+    const unitPrice =
+      parseFloat((line as any).cost?.amountPerQuantity?.amount ?? "0") || 0;
 
-        value = {
-          fixedAmount: {
-            amount: discountValue.toFixed(2),
-          },
-        };
-      }
+    if (bundle.discountType === "percentage") {
+      // Giảm theo % cho toàn bộ line
+      discounts.push({
+        targets: [{ cartLine: { id: line.id } }],
+        value: {
+          percentage: { value: bundle.discountAmount },
+        },
+      });
+    } else {
+      // Giảm fixed per-unit * quantity
+      const discountNum = lineQty * bundle.discountAmount;
+      if (discountNum <= 0) continue;
 
       discounts.push({
         targets: [{ cartLine: { id: line.id } }],
-        value,
+        value: {
+          fixedAmount: {
+            amount: discountNum.toFixed(2),
+          },
+        },
       });
     }
   }
+}
 
   return {
     discounts,

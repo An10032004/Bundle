@@ -1,10 +1,14 @@
 {
-  "ratings": {
-    "stars": {
-      "label": "Ratings"
-    },
-    "home": {
-      "recommendationText": "Recommended Product!"
+  "blocks": {
+    "bundle_display": {
+      "name": "Product bundles",
+      "title": "Bundles including this product",
+      "empty": "No bundles available for this product.",
+      "add_failed": "Failed to add bundle to cart. Please try again.",
+      "button_adding": "Adding bundle...",
+      "total_value": "Total value",
+      "bundle_price": "Bundle price",
+      "button_add": "Add bundle to cart"
     }
   }
 }

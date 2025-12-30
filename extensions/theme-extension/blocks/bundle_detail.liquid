@@ -1,0 +1,498 @@
+{% doc %}
+  Renders a list of bundles that include the current product, based on a shop-level JSON metafield.
+
+  Metafield assumptions:
+  - Namespace: `custom`
+  - Key: `bundles`
+  - Type: `json`
+  - Value: an array of bundle objects like:
+
+    [
+      {
+        "bundleId": "cmjsc0xub0000v3mcff9twi95",
+        "name": "Dlma",
+        "description": "",
+        "imageUrl": null,
+        "discountType": "percentage" | "fixed",
+        "discountValue": 78,
+        "active": true,
+        "startDate": "2025-12-30",
+        "endDate": null,
+        "items": [
+          {
+            "productId": "gid://shopify/Product/9064747204834",
+            "variantId": "gid://shopify/ProductVariant/47258760872162",
+            "price": 40,
+            "title": "SHAVE",
+            "image": "https://cdn.shopify.com/..."
+          }
+        ]
+      }
+    ]
+
+  This block is intended to be used on product pages. It will:
+  - Detect the current product ID (numeric)
+  - Find bundles where at least one item.productId (GID) matches that ID
+  - Render only those matching bundles
+
+  IMPORTANT: Update the namespace/key below if your metafield definition is different.
+
+  @example
+  {% content_for 'block', type: 'bundle_list_for_product', id: 'bundle-list-for-product' %}
+{% enddoc %}
+
+{%- assign bundles_metafield = shop.metafields.custom.bundles -%}
+
+{%- if bundles_metafield and bundles_metafield.value -%}
+  {%- assign all_bundles = bundles_metafield.value -%}
+{%- else -%}
+  {%- assign all_bundles = nil -%}
+{%- endif -%}
+
+{%- if template.name contains 'product' and product -%}
+  {%- assign current_product_id_str = product.id | append: '' -%}
+{%- else -%}
+  {%- assign current_product_id_str = nil -%}
+{%- endif -%}
+
+<div class="bundle-list-block" {{ block.shopify_attributes }}>
+  <div class="bundle-list-block__header">
+    {% if block.settings.heading != blank %}
+      <h3 class="bundle-list-block__heading">{{ block.settings.heading }}</h3>
+    {% endif %}
+    {% if block.settings.subheading != blank %}
+      <p class="bundle-list-block__subheading">{{ block.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  {%- assign has_matching_bundle = false -%}
+
+  {%- if all_bundles and all_bundles.size > 0 and current_product_id_str -%}
+    <div class="bundle-list-block__grid">
+      {%- for bundle in all_bundles -%}
+        {%- if bundle.active and bundle.items and bundle.items.size > 0 -%}
+
+          {%- assign bundle_matches_product = false -%}
+
+          {%- for item in bundle.items -%}
+            {%- if item.productId -%}
+              {%- assign item_gid_parts = item.productId | split: '/' -%}
+              {%- assign item_product_numeric_id = item_gid_parts | last -%}
+              {%- if item_product_numeric_id == current_product_id_str -%}
+                {%- assign bundle_matches_product = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if bundle_matches_product -%}
+            {%- assign has_matching_bundle = true -%}
+
+            {%- assign bundle_variant_ids = '' -%}
+            {%- for item in bundle.items -%}
+              {%- if item.variantId -%}
+                {%- assign v_gid_parts = item.variantId | split: '/' -%}
+                {%- assign v_numeric_id = v_gid_parts | last -%}
+                {%- if bundle_variant_ids == '' -%}
+                  {%- assign bundle_variant_ids = v_numeric_id -%}
+                {%- else -%}
+                  {%- assign bundle_variant_ids = bundle_variant_ids | append: ',' | append: v_numeric_id -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            <article class="bundle-card">
+              {% if bundle.imageUrl %}
+                <div class="bundle-card-image-wrapper">
+                  <img
+                    src="{{ bundle.imageUrl }}"
+                    alt="{{ bundle.name | escape }}"
+                    loading="lazy"
+                    class="bundle-card-image"
+                    width="800"
+                    height="480">
+                </div>
+              {% endif %}
+                
+              <div class="bundle-card-content">
+                <h4 class="bundle-card-title">
+                  {{ bundle.name }}
+                </h4>
+
+                {% if bundle.description != blank %}
+                  <p class="bundle-card-description">{{ bundle.description }}</p>
+                {% endif %}
+
+                <div class="bundle-card-meta">
+                  {% if bundle.discountType == 'percentage' %}
+                    <span class="bundle-badge">
+                      -{{ bundle.discountValue }}%
+                    </span>
+                  {% elsif bundle.discountType == 'fixed' %}
+                    <span class="bundle-badge">
+                      -{{ bundle.discountValue | money }}
+                    </span>
+                  {% endif %}
+
+                  {% if bundle.startDate %}
+                    <span class="bundle-date">
+                      Bắt đầu: {{ bundle.startDate }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                {% if bundle.items and bundle.items.size > 0 %}
+                  <ul class="bundle-items">
+                    {% for item in bundle.items %}
+                      <li class="bundle-item">
+                        {% if item.image %}
+                          <img
+                            src="{{ item.image }}"
+                            alt="{{ item.title | escape }}"
+                            loading="lazy"
+                            class="bundle-item-image"
+                            width="48"
+                            height="48">
+                        {% endif %}
+                        <div class="bundle-item-info">
+                          <span class="bundle-item-title">{{ item.title }}</span>
+                          <span class="bundle-item-price">{{ item.price | money }}</span>
+                        </div>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+
+                <div class="bundle-card-footer">
+                  {% if block.settings.show_cta and block.settings.cta_link != blank %}
+                    <a href="{{ block.settings.cta_link }}" class="button bundle-button">
+                      {{ block.settings.cta_label }}
+                    </a>
+                  {% endif %}
+
+                  {% if bundle_variant_ids != '' %}
+  <button
+    type="button"
+    class="button bundle-add-to-cart"
+    data-variants="{{ bundle_variant_ids | escape }}"
+    data-bundle-id="{{ bundle.bundleId | escape }}"
+    data-bundle-name="{{ bundle.name | escape }}"
+    data-bundle-discount-value="{{ bundle.discountValue | escape }}"
+    data-bundle-discount-type="{{ bundle.discountType | escape }}"
+    data-bundle-unit-size="{{ bundle.unitSize | default: 2 | escape }}"
+  >
+    {{ block.settings.add_to_cart_label }}
+  </button>
+{% endif %}
+                </div>
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if has_matching_bundle == false -%}
+    {% if block.settings.show_empty_state %}
+      <p class="bundle-empty-state">{{ block.settings.empty_state_text }}</p>
+    {% endif %}
+  {%- endif -%}
+</div>
+
+{% style %}
+  .bundle-list-block {
+    margin: 24px 0;
+  }
+
+  .bundle-list-block__heading {
+    margin-bottom: 4px;
+  }
+
+  .bundle-list-block__subheading {
+    margin: 0 0 16px;
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 0.9rem;
+  }
+
+  .bundle-list-block__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .bundle-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .bundle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  }
+
+  .bundle-card-image-wrapper {
+    position: relative;
+    padding-bottom: 60%;
+    overflow: hidden;
+    display: block;
+  }
+
+  .bundle-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bundle-card-content {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bundle-card-title {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .bundle-card-description {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  .bundle-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .bundle-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #16a34a1a;
+    color: #166534;
+    font-weight: 600;
+  }
+
+  .bundle-date {
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .bundle-items {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bundle-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bundle-item-image {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .bundle-item-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+
+  .bundle-item-title {
+    font-weight: 500;
+  }
+
+  .bundle-item-price {
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  .bundle-card-footer {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bundle-button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .bundle-add-to-cart {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .bundle-add-to-cart--loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .bundle-empty-state {
+    margin: 0;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 0.9rem;
+  }
+{% endstyle %}
+
+<script>
+document.addEventListener("click", function(event) {
+  var button = event.target.closest(".bundle-add-to-cart");
+  if (!button) return;
+
+  var variantsString = button.getAttribute("data-variants") || "";
+  var variants = variantsString
+    .split(",")
+    .map(function(id) { return id.trim(); })
+    .filter(function(id) { return id !== ""; });
+
+  if (!variants.length) return;
+
+  var bundleId = button.getAttribute("data-bundle-id") || "";
+  var bundleName = button.getAttribute("data-bundle-name") || "";
+  var bundleDiscountValue = button.getAttribute("data-bundle-discount-value") || "";
+  var bundleDiscountType = button.getAttribute("data-bundle-discount-type") || "";
+  var bundleUnitSize = button.getAttribute("data-bundle-unit-size") || "";
+
+  // Tạo instance id để phân biệt mỗi lần add bundle
+  var bundleInstanceId;
+  if (window.crypto && window.crypto.randomUUID) {
+    bundleInstanceId = window.crypto.randomUUID();
+  } else {
+    bundleInstanceId = "bi_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+  }
+
+  button.disabled = true;
+  button.classList.add("bundle-add-to-cart--loading");
+
+  var items = variants.map(function(id) {
+    // Properties kỹ thuật cho Function (bắt đầu bằng _)
+    var props = {
+      "_is_bundle_item": "true",
+      "_bundle_id": bundleId,
+      "_bundle_name": bundleName,
+      "_bundle_discount_value": String(bundleDiscountValue),
+      "_bundle_discount_type": bundleDiscountType,
+      "_bundle_instance_id": bundleInstanceId
+    };
+
+    if (bundleUnitSize) {
+      props["_bundle_unit_size"] = String(bundleUnitSize);
+    }
+
+    // Property hiển thị cho người dùng trong cart (không có _)
+    // Ví dụ: "Bundle": "Bundle A"
+    if (bundleName) {
+      props["Bundle"] = bundleName;
+    }
+
+    return {
+      id: Number(id),
+      quantity: 1,
+      properties: props
+    };
+  });
+
+  fetch("/cart/add.js", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({ items: items })
+  })
+    .then(function(response) {
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+      return response.json();
+    })
+    .then(function() {
+      window.location.href = "/cart";
+    })
+    .catch(function() {
+      button.disabled = false;
+      button.classList.remove("bundle-add-to-cart--loading");
+    });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Bundle",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bundle offers for this product"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Save more when you buy these bundles together."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show CTA button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "View bundle details"
+    },
+    {
+      "type": "text",
+      "id": "cta_link",
+      "label": "CTA link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart button label",
+      "default": "Add bundle to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_empty_state",
+      "label": "Show message when no bundles found",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "empty_state_text",
+      "label": "Empty state text",
+      "default": "No bundle offers are available for this product right now."
+    }
+  ]
+}
+{% endschema %}

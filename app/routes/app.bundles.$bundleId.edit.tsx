@@ -39,6 +39,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     throw new Response("Bundle not found", { status: 404 });
   }
 
+
+
   // Fetch product details from Shopify - parallel requests for better performance
   const productPromises = bundle.items.map(async (item, index) => {
     try {
@@ -146,7 +148,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       endDate: bundle.endDate?.toISOString().split("T")[0] || null,
       items: productItems,
     },
-  };
+  }; 
 };
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
@@ -229,7 +231,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
       },
     });
 
-    // Sync with Shopify product
+    // Sync with Shopify product (disabled by default)
     const result = await createOrUpdateBundleProduct(admin, {
       bundleId: bundle.id,
       name,
@@ -242,7 +244,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
       startDate: startDate || null,
       endDate: endDate || null,
       existingProductGid: bundle.bundleProductGid,
-    });
+    }, { createProduct: false, syncToShopMetafield: true, syncToVariants: true });
 
     if (result.success && result.productGid && !bundle.bundleProductGid) {
       // Update bundle with product GID if it didn't exist
@@ -388,6 +390,8 @@ export default function EditBundle() {
         onSubmit={handleSubmit}
         onSubmitRef={submitRef}
       />
+
+
     </s-page>
   );
 }
