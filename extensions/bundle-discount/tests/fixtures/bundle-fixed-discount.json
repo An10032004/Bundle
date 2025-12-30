@@ -1,0 +1,46 @@
+{
+  "payload": {
+    "export": "run",
+    "target": "purchase.product-discount.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid:\/\/shopify\/CartLine\/0",
+            "quantity": 4,
+            "isBundle": null,
+            "bundleId": null,
+            "bundleName": null,
+            "bundleDiscountValue": null,
+            "bundleDiscountType": null,
+            "cost": {
+              "amountPerQuantity": { "amount": "0.0" }
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid:\/\/shopify\/ProductVariant\/47258873823458",
+              "metafield": {
+                "value": "{ \"bundleId\": \"bundle-1\", \"discountValue\": 5, \"discountType\": \"fixed\" }"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "discountApplicationStrategy": "ALL",
+      "discounts": [
+        {
+          "targets": [
+            { "cartLine": { "id": "gid:\/\/shopify\/CartLine\/0" } }
+          ],
+          "value": {
+            "fixedAmount": {
+              "amount": "20.00"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

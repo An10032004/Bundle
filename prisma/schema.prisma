@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Bundle {
+  id                  String        @id @default(cuid())
+  name                String
+  description         String?
+  imageUrl            String?
+  discountType        String?       
+  discountValue       Float?        
+  active              Boolean       @default(false)
+  startDate           DateTime?
+  endDate             DateTime?
+  shopDomain          String
+  
+  originalTotalPrice  Float?       
+  bundlePrice         Float?       
+
+  items               BundleItem[]
+  bundleProductGid    String?       
+
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([shopDomain])
+  @@index([active])
+}
+
+model BundleItem {
+  id              String   @id @default(cuid())
+  bundleId        String
+  bundle          Bundle   @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  
+  productId       String   
+  variantId       String?  
+  quantity        Int      @default(1)
+
+  productTitle    String?
+  variantTitle    String?
+  price           Float?
+  imageUrl        String?
+  available       Boolean?
+
+  createdAt       DateTime @default(now())
+
+  @@index([bundleId])
+  @@index([productId])
+}

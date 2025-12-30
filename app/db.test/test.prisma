@@ -1,0 +1,150 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+enum BundleStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum DiscountType {
+  PERCENTAGE   
+  FIXED        
+  SET_PRICE    
+}
+
+enum BundleType {
+  STATIC       
+  MIX_MATCH    
+  TIERED       
+}
+
+
+model Bundle {
+  id             String        @id @default(cuid())
+  shop           String        // shop.myshopify.com
+  name           String
+  internalRef    String?       
+  description    String?
+  status         BundleStatus  @default(DRAFT)
+  type           BundleType    @default(STATIC)  // options NextPhase
+  discountType   DiscountType
+  discountValue  Float?        
+  startAt        DateTime?
+  endAt          DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  items          BundleItem[]
+  prices         BundlePrice[]
+  tags           BundleTag[]
+  usages         BundleUsage[] // options NextPhase
+  @@index([shop])
+  @@index([status])
+}
+
+model BundleItem {
+  id         String @id @default(cuid())
+
+  bundleId  String
+  productId String      // Shopify Product ID
+  allowAnyVariant Boolean @default(true)
+  quantity  Int         @default(1)
+
+  bundle Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  variants BundleItemVariant[]
+  @@index([bundleId])
+}
+
+model BundleItemVariant {
+  id           String @id @default(cuid())
+
+  bundleItemId String
+  variantId    String   // Shopify ProductVariant ID
+
+  bundleItem BundleItem @relation(fields: [bundleItemId], references: [id], onDelete: Cascade)
+
+  @@index([bundleItemId])
+  @@unique([bundleItemId, variantId])
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  shop      String
+  name      String   // "summer", "sale-2024"
+  createdAt DateTime @default(now())
+
+  bundles   BundleTag[]
+
+  @@unique([shop, name])
+  @@index([shop])
+}
+
+
+model BundleTag {
+  bundleId String
+  tagId    String
+
+  bundle Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([bundleId, tagId])
+}
+
+
+model BundlePrice {
+  id        String @id @default(cuid())
+
+  bundleId String
+  market   String  
+  currency String   
+  amount   Int      
+
+  bundle Bundle @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+
+  @@unique([bundleId, market])
+}
+
+model BundleUsage {
+  id        String   @id @default(cuid())
+
+  bundleId String
+  orderId  String   // Shopify Order ID
+  revenue  Int      // cent
+  createdAt DateTime @default(now())
+
+  bundle Bundle @relation(fields: [bundleId], references: [id])
+
+  @@index([bundleId])
+}
