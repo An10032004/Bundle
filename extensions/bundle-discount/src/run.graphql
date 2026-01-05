@@ -9,6 +9,9 @@ query RunInput {
       bundleId: attribute(key: "_bundle_id") {
         value
       }
+      bundleInstanceId: attribute(key: "_bundle_instance_id") {
+        value
+      }
       bundleName: attribute(key: "_bundle_name") {
         value
       }

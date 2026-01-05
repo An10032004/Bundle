@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Details - The Complete Spa Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee79",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102217",
+                        "text-main": "#111814",
+                        "text-secondary": "#618971",
+                        "border-color": "#dbe6df",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dbe6df;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #618971;
+        }input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased min-h-screen flex flex-col">
+<header class="bg-white sticky top-0 z-50 border-b border-solid border-border-color">
+<div class="px-4 md:px-10 py-3 flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main cursor-pointer">
+<div class="size-8 rounded bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-xl">storefront</span>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">Shopify Store</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-9">
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Summer Essentials</a>
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Sale</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8 items-center">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64 flex-1">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full group bg-[#f0f4f2] focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<div class="text-text-secondary flex border-none items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search products..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex md:hidden items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute top-1 right-1 h-2.5 w-2.5 bg-primary rounded-full border-2 border-white"></span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+<button class="flex lg:hidden items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col max-w-[1280px] w-full">
+<div class="flex flex-wrap gap-2 px-0 py-2 mb-6">
+<a class="text-text-secondary text-sm font-medium leading-normal hover:underline hover:text-primary" href="#">Home</a>
+<span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+<a class="text-text-secondary text-sm font-medium leading-normal hover:underline hover:text-primary" href="#">Summer Essentials</a>
+<span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+<span class="text-text-main text-sm font-medium leading-normal">The Complete Spa Kit</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16">
+<div class="flex flex-col gap-4">
+<div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden bg-white border border-border-color group">
+<div class="absolute top-4 left-4 z-20 flex items-center gap-1.5 bg-primary text-background-dark px-3 py-2 rounded-lg shadow-md">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-sm font-bold uppercase tracking-wider">Bundle</span>
+</div>
+<img alt="Set of skincare bottles and brushes arranged on a minimalist white surface" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj6tcUhkgU9FATz14y3l3PkyyUI-AulXcjFcDqXXjwSF_fwWM6_jYJpOnkusF3NaG6cZLKtBmKLDqxjto5KwpTpqMCgde_SIh9SYSQj-lG0h9lUpBWlLhycUTlmlYS6xJsSipKGYC9tVuVDB2Pu8ikeltBF1G-kipqKfGZHv7C3f4TjoWYCDCosX-0zV9OyRnxRYfjYxObot-DXaiUjkCMgGXmIkEXXbHOmsA2z7lLHB8wNwc0EVX2ElQAj2Xc8fiDLG3A7nr7Qg"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<button class="aspect-square rounded-lg border-2 border-text-main overflow-hidden p-0.5 bg-white">
+<img alt="Spa kit main view" class="w-full h-full object-cover rounded-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj6tcUhkgU9FATz14y3l3PkyyUI-AulXcjFcDqXXjwSF_fwWM6_jYJpOnkusF3NaG6cZLKtBmKLDqxjto5KwpTpqMCgde_SIh9SYSQj-lG0h9lUpBWlLhycUTlmlYS6xJsSipKGYC9tVuVDB2Pu8ikeltBF1G-kipqKfGZHv7C3f4TjoWYCDCosX-0zV9OyRnxRYfjYxObot-DXaiUjkCMgGXmIkEXXbHOmsA2z7lLHB8wNwc0EVX2ElQAj2Xc8fiDLG3A7nr7Qg"/>
+</button>
+<button class="aspect-square rounded-lg border border-border-color overflow-hidden p-0.5 bg-white hover:border-text-secondary transition-colors">
+<img alt="Moisturizer detail" class="w-full h-full object-cover rounded-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjZoMfmN_dD0TkaXibqhhY9m6_VkbbCANvMIuF2d734CMXjmlfKy4_MemxM91ioEuliha7EgFqpuiy5DklQepvi4bWKJiY1quraotbwnkmdWbdgY-wXxVsOJPqXYqO3UhAVcgF5-kjYKqB-3tydIxbGiyT5eGTYBTk80_t_N7O90si4vgmXzvwmnTWhlG-0rRP1rh7z3sCc6jxC2LKZTQ7jk_Hcdrx68I2aQsXApvXw_fNJRutaYdqt9fc9D8Hm0q9QRnj9wwxCw"/>
+</button>
+<button class="aspect-square rounded-lg border border-border-color overflow-hidden p-0.5 bg-white hover:border-text-secondary transition-colors">
+<img alt="Lip balm detail" class="w-full h-full object-cover rounded-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeo2r-wk4N9XqXYI6I1SIVYsmRXGuXxnsYEfXcj2yq2nrARtp8rgGqKwGZ27iHCciJI-TUDP3OCfmylExwMyJx9kUz71KkFcwB5vwW8Bi8-6EGsfnpEstD5VIBdqnUJDLYQBPhejVpqfeJqI3GtiPDYfC3RKf29-wXXTvyZFnGjxO6_DPuDVWltojnFl_BQXQOgbWtxEiOzTxEM_up78j0G0AteJ33eokwgsvDoJ32id3tnV1iUws7H7a-kteI64Q1-P8kGHaJ7w"/>
+</button>
+<button class="aspect-square rounded-lg border border-border-color overflow-hidden p-0.5 bg-white hover:border-text-secondary transition-colors relative">
+<img alt="Aloe detail" class="w-full h-full object-cover rounded-md opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZJlj-fr4xJmuxrIzu7aMMbuZaoRfNW7E_TFVZRr88kSqWVvmuNtKaGfHeS55Eg0dQ_53QyHst2L7hdqwD4rqsrtVFKlGd5iBW-JOiMV2ILspJfEoy3fsJybp25th30g7MfQTX36PUERtB9j4KbPJvGWW1znPpKAP7AupMKcSeCS8fD4qfNwtcJzgg0S_lNsfN6TbR3fwTlfzbK1wgvuwAiazDqWSI9sbAbvFKvDKCb8ZWj26U0T_6W0Xm2AJ49JdwX93vWVbXAg"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/10">
+<span class="text-xs font-semibold bg-white/90 px-2 py-1 rounded shadow-sm">+1</span>
+</div>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-6 lg:pt-2">
+<div class="space-y-4 border-b border-border-color pb-6">
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary text-sm font-medium uppercase tracking-wide">Skincare Sets</p>
+<h1 class="text-text-main text-3xl md:text-4xl font-black leading-tight tracking-[-0.02em]">The Complete Spa Kit</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined text-[20px] fill">star</span>
+<span class="material-symbols-outlined text-[20px] fill">star</span>
+<span class="material-symbols-outlined text-[20px] fill">star</span>
+<span class="material-symbols-outlined text-[20px] fill">star</span>
+<span class="material-symbols-outlined text-[20px] fill">star_half</span>
+</div>
+<span class="text-sm text-text-secondary font-medium">(42 reviews)</span>
+</div>
+<div class="flex items-end gap-3 mt-2">
+<span class="text-3xl font-bold text-text-main">$45.00</span>
+<span class="text-lg text-text-secondary line-through mb-1.5">$60.00</span>
+<span class="mb-2 bg-primary/20 text-text-main border border-primary text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wide">Save 25%</span>
+</div>
+</div>
+<div class="text-text-secondary leading-relaxed">
+<p>Transform your daily routine into a luxurious ritual with The Complete Spa Kit. Curated for deep relaxation and rejuvenation, this all-in-one bundle features our best-selling daily moisturizer, hydrating lip balm, and soothing aloe vera gel. Perfect for gifting or treating yourself to a weekend of self-care.</p>
+</div>
+<div class="bg-white border border-border-color rounded-xl p-5 shadow-sm">
+<h3 class="text-text-main font-bold text-base mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+                            What's in this bundle:
+                        </h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3">
+<div class="h-12 w-12 rounded bg-gray-100 shrink-0 border border-border-color overflow-hidden">
+<img alt="Small thumbnail of moisturizer" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjZoMfmN_dD0TkaXibqhhY9m6_VkbbCANvMIuF2d734CMXjmlfKy4_MemxM91ioEuliha7EgFqpuiy5DklQepvi4bWKJiY1quraotbwnkmdWbdgY-wXxVsOJPqXYqO3UhAVcgF5-kjYKqB-3tydIxbGiyT5eGTYBTk80_t_N7O90si4vgmXzvwmnTWhlG-0rRP1rh7z3sCc6jxC2LKZTQ7jk_Hcdrx68I2aQsXApvXw_fNJRutaYdqt9fc9D8Hm0q9QRnj9wwxCw"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-text-main">1x Daily Moisturizer</p>
+<p class="text-xs text-text-secondary">50ml • Hydrating Formula</p>
+</div>
+</li>
+<li class="flex items-center gap-3">
+<div class="h-12 w-12 rounded bg-gray-100 shrink-0 border border-border-color overflow-hidden">
+<img alt="Small thumbnail of lip balm" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeo2r-wk4N9XqXYI6I1SIVYsmRXGuXxnsYEfXcj2yq2nrARtp8rgGqKwGZ27iHCciJI-TUDP3OCfmylExwMyJx9kUz71KkFcwB5vwW8Bi8-6EGsfnpEstD5VIBdqnUJDLYQBPhejVpqfeJqI3GtiPDYfC3RKf29-wXXTvyZFnGjxO6_DPuDVWltojnFl_BQXQOgbWtxEiOzTxEM_up78j0G0AteJ33eokwgsvDoJ32id3tnV1iUws7H7a-kteI64Q1-P8kGHaJ7w"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-text-main">1x Hydrating Lip Balm</p>
+<p class="text-xs text-text-secondary">15g • Vanilla Scent</p>
+</div>
+</li>
+<li class="flex items-center gap-3">
+<div class="h-12 w-12 rounded bg-gray-100 shrink-0 border border-border-color overflow-hidden">
+<img alt="Small thumbnail of aloe gel" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZJlj-fr4xJmuxrIzu7aMMbuZaoRfNW7E_TFVZRr88kSqWVvmuNtKaGfHeS55Eg0dQ_53QyHst2L7hdqwD4rqsrtVFKlGd5iBW-JOiMV2ILspJfEoy3fsJybp25th30g7MfQTX36PUERtB9j4KbPJvGWW1znPpKAP7AupMKcSeCS8fD4qfNwtcJzgg0S_lNsfN6TbR3fwTlfzbK1wgvuwAiazDqWSI9sbAbvFKvDKCb8ZWj26U0T_6W0Xm2AJ49JdwX93vWVbXAg"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-text-main">1x After Sun Aloe</p>
+<p class="text-xs text-text-secondary">100ml • Cooling Gel</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="flex flex-col gap-4 pt-2">
+<div class="flex flex-wrap items-end gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-text-main" for="quantity">Quantity</label>
+<div class="flex items-center border border-border-color rounded-lg bg-white h-12 w-32">
+<button class="w-10 h-full flex items-center justify-center text-text-secondary hover:text-text-main hover:bg-gray-50 rounded-l-lg transition-colors">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<input class="w-full h-full border-none text-center text-text-main font-medium focus:ring-0 p-0 bg-transparent" id="quantity" min="1" type="number" value="1"/>
+<button class="w-10 h-full flex items-center justify-center text-text-secondary hover:text-text-main hover:bg-gray-50 rounded-r-lg transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<button class="flex-1 bg-text-main text-white h-12 rounded-lg font-bold text-base hover:bg-text-main/90 transition-all shadow-lg shadow-text-main/10 flex items-center justify-center gap-2 min-w-[200px]">
+<span class="material-symbols-outlined">shopping_bag</span>
+                                Add to Cart - $45.00
+                            </button>
+</div>
+<button class="w-full bg-primary/10 border border-primary text-text-main font-semibold h-11 rounded-lg hover:bg-primary hover:text-background-dark transition-colors">
+                            Buy it now
+                        </button>
+</div>
+<div class="grid grid-cols-3 gap-4 border-t border-border-color pt-6 mt-2">
+<div class="flex flex-col items-center text-center gap-2">
+<div class="h-10 w-10 rounded-full bg-[#f0f4f2] flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<span class="text-xs font-medium text-text-main">Free Shipping</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<div class="h-10 w-10 rounded-full bg-[#f0f4f2] flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<span class="text-xs font-medium text-text-main">Secure Checkout</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<div class="h-10 w-10 rounded-full bg-[#f0f4f2] flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">assignment_return</span>
+</div>
+<span class="text-xs font-medium text-text-main">30-Day Returns</span>
+</div>
+</div>
+<div class="mt-4 space-y-2">
+<details class="group border-t border-border-color">
+<summary class="flex cursor-pointer items-center justify-between py-4 text-text-main font-medium list-none">
+                            Shipping &amp; Delivery
+                            <span class="material-symbols-outlined text-text-secondary transition group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pb-4 text-sm text-text-secondary leading-relaxed">
+                            We offer free standard shipping on all orders over $50. Orders are processed within 1-2 business days. Express shipping options are available at checkout.
+                        </div>
+</details>
+<details class="group border-t border-border-color">
+<summary class="flex cursor-pointer items-center justify-between py-4 text-text-main font-medium list-none">
+                            Ingredients
+                            <span class="material-symbols-outlined text-text-secondary transition group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pb-4 text-sm text-text-secondary leading-relaxed">
+                            Our products are formulated with natural ingredients including aloe vera, shea butter, jojoba oil, and vitamin E. Free from parabens and sulfates.
+                        </div>
+</details>
+</div>
+</div>
+</div>
+<div class="mt-20 mb-12 border-t border-border-color pt-12">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-bold text-text-main">You might also like</h2>
+<a class="text-sm font-medium text-primary hover:underline" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<img alt="Travel bag with sunglasses and lotion laid out on a towel" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsbpw-HEqoW52Kdfdr8UBk8u2xDlcyCxpRhZkZ1x-zHDwNP9tXLgOFupsCS5eN_2xPt7etktnrtKR65sYDgfYwwSubDsBT5IC0qvQTmZDL4pH3PWkqIH7UMUf3eEMDN8viSCIHR19_9uKm6rV15EUyjWol1pBmEmG2Pkl6_i7LdGqTkIpA0gSykhWZ-H5o9Rr18MFNU1YFMKoksKcwOLUcnAj_7EXA6NfGS547bT-YJHA1WAy2KjmYekpXJ9Ssb8UtxhpenULqVQ"/>
+<div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-primary text-background-dark px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main hover:text-primary transition-colors cursor-pointer">Weekend Getaway Set</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">$80.00</span>
+<span class="text-xs text-text-secondary line-through">$95.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<img alt="Yellow tube of sunscreen lotion standing upright" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbCpDZsxvzaXgTa_qKJhuY5zECwMi8QamgQJPhw6roX1D6vqcBROoysj24FeGgEc-F3aVPmd76jdQeoPxWJZZSoZ9lqsB_-DGe23zpSM794d_hPLL0XfPU7HvNHfzuanG-OZBZrb38yLWkYFWKBwmxzhQEMPUnrCbWf8xODIfUUXtBlKqppT_L3Cn2hjd_XludjIWJKj2KL5sh-b4To5W4M9ZcooerCa7jZImhwznpBZQucs88yjfAZh2FwZrQ8UFjrbG7t-gwEw"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main hover:text-primary transition-colors cursor-pointer">Sunscreen SPF 50</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-normal text-text-main">$22.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<img alt="Three cosmetic bottles lined up neatly showing a routine set" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu6v-0E-qFfUISWpsV0k5GO6HtmGWQQWVxdi22NG__MLtTJ5zAxUjjErCdEv4B1MpcMMlbcQH-oIlNLY8Po6lANUS0SsnCp4OgJ7VtEWtQfXJA1MOZndJzjI1oUwjHj86wmJho1aMLkEVX-tX0uz_P5NHnsmxmwEJrmCyL4z2HYJBywaNz3HQEd57IJZv059kcalZHPqUacF1NMyMk51N8chkvo4MStgm9pTjDT1r1mxa3lRZvnZ351AOtTweh_gwWC3n_0U2XsA"/>
+<div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-primary text-background-dark px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main hover:text-primary transition-colors cursor-pointer">Morning Routine Trio</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">$65.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<img alt="Green aloe vera gel bottle with aloe plant leaf" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZJlj-fr4xJmuxrIzu7aMMbuZaoRfNW7E_TFVZRr88kSqWVvmuNtKaGfHeS55Eg0dQ_53QyHst2L7hdqwD4rqsrtVFKlGd5iBW-JOiMV2ILspJfEoy3fsJybp25th30g7MfQTX36PUERtB9j4KbPJvGWW1znPpKAP7AupMKcSeCS8fD4qfNwtcJzgg0S_lNsfN6TbR3fwTlfzbK1wgvuwAiazDqWSI9sbAbvFKvDKCb8ZWj26U0T_6W0Xm2AJ49JdwX93vWVbXAg"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main hover:text-primary transition-colors cursor-pointer">After Sun Aloe</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-normal text-text-main">$12.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-[#f0f4f2] border-t border-border-color mt-auto">
+<div class="px-4 md:px-10 py-12 flex flex-col items-center">
+<div class="flex items-center gap-2 mb-6">
+<div class="size-6 rounded bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-sm">storefront</span>
+</div>
+<h2 class="text-text-main text-base font-bold">Shopify Store</h2>
+</div>
+<div class="flex gap-6 mb-8 text-sm text-text-secondary">
+<a class="hover:text-text-main" href="#">About Us</a>
+<a class="hover:text-text-main" href="#">Shipping</a>
+<a class="hover:text-text-main" href="#">Returns</a>
+<a class="hover:text-text-main" href="#">Contact</a>
+</div>
+<p class="text-text-secondary text-xs">© 2024 Shopify Store Demo. Powered by Shopify.</p>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,281 @@
+{%- assign settings_meta = shop.metafields.custom.bundle_label_settings -%}
+{%- assign settings_source = settings_meta.value | default: '{}' -%}
+
+<script>
+  (function () {
+    console.log("[BundleLabel] script loaded (via app proxy)");
+
+    var rawSettings = {{ settings_source | json }};
+    var settings = {};
+
+    if (rawSettings && typeof rawSettings === "string") {
+      try {
+        settings = JSON.parse(rawSettings) || {};
+      } catch (e) {
+        console.log("[BundleLabel] settings invalid JSON:", e);
+        settings = {};
+      }
+    } else if (rawSettings && typeof rawSettings === "object") {
+      settings = rawSettings;
+    }
+
+    console.log("[BundleLabel] settings parsed:", settings);
+
+    if (!settings || typeof settings !== "object" || Object.keys(settings).length === 0) {
+      console.log("[BundleLabel] no settings, abort");
+      return;
+    }
+
+    var labelText = settings.labelText || "Bundle";
+    var bgColor = settings.bgColor || "#2bee79";
+    var textColor = settings.textColor || "#102217";
+    var shape = settings.shape || "rounded";
+    var position = settings.position || "top-left";
+    var showOnCollection = settings.showOnCollection !== false;
+    var showOnProduct = settings.showOnProduct !== false;
+
+    var bundledProductGids = new Set();
+
+    function createBadgeElement() {
+      var badge = document.createElement("div");
+      badge.className = "bundle-label-badge";
+      badge.textContent = labelText;
+
+      badge.style.position = "absolute";
+      badge.style.zIndex = "9999";
+      badge.style.display = "inline-flex";
+      badge.style.alignItems = "center";
+      badge.style.justifyContent = "center";
+      badge.style.padding = "4px 10px";
+      badge.style.backgroundColor = bgColor;
+      badge.style.color = textColor;
+      badge.style.fontSize = "12px";
+      badge.style.fontWeight = "600";
+      badge.style.boxSizing = "border-box";
+      badge.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+      badge.style.pointerEvents = "none";
+
+      if (shape === "rounded") {
+        badge.style.borderRadius = "6px";
+      } else if (shape === "pill") {
+        badge.style.borderRadius = "999px";
+      } else {
+        badge.style.borderRadius = "2px";
+      }
+
+      if (position === "top-left") {
+        badge.style.top = "8px";
+        badge.style.left = "8px";
+      } else if (position === "top-right") {
+        badge.style.top = "8px";
+        badge.style.right = "8px";
+      } else if (position === "bottom-left") {
+        badge.style.bottom = "8px";
+        badge.style.left = "8px";
+      } else if (position === "bottom-right") {
+        badge.style.bottom = "8px";
+        badge.style.right = "8px";
+      }
+
+      return badge;
+    }
+
+    function attachBadgeToElement(target) {
+      if (!target) return;
+
+      var wrapper = target.closest(".bundle-label-wrapper");
+      if (!wrapper) {
+        wrapper = document.createElement("div");
+        wrapper.className = "bundle-label-wrapper";
+        wrapper.style.position = "relative";
+        wrapper.style.display = "block";
+        wrapper.style.overflow = "visible";
+        if (target.parentNode) {
+          target.parentNode.insertBefore(wrapper, target);
+          wrapper.appendChild(target);
+        }
+      }
+
+      if (wrapper.querySelector(".bundle-label-badge")) return;
+
+      wrapper.appendChild(createBadgeElement());
+    }
+
+    function getProductGidFromId(id) {
+      if (!id) return null;
+      var s = String(id);
+      if (s.startsWith("gid://shopify/Product/")) return s;
+      if (/^\d+$/.test(s)) return "gid://shopify/Product/" + s;
+      return null;
+    }
+
+    function handleProductPage() {
+      if (!showOnProduct) return;
+
+      {% if template.name contains 'product' %}
+        var currentProductNumericId = {{ product.id | default: 0 }};
+      {% else %}
+        var currentProductNumericId = 0;
+      {% endif %}
+
+      if (!currentProductNumericId) {
+        console.log("[BundleLabel] no current product id on this page");
+        return;
+      }
+
+      var currentProductGid = getProductGidFromId(currentProductNumericId);
+      var currentProductHasBundle =
+        !!currentProductGid && bundledProductGids.has(currentProductGid);
+
+      console.log("[BundleLabel] currentProductGid:", currentProductGid);
+      console.log("[BundleLabel] currentProductHasBundle (via proxy):", currentProductHasBundle);
+
+      if (!currentProductHasBundle) {
+        console.log("[BundleLabel] product not in any bundle (via proxy), skip");
+        return;
+      }
+
+      var selectors = [
+        ".product-media",
+        ".product__media-wrapper",
+        ".product__media",
+        ".product-gallery",
+        ".product-gallery__media",
+        "[data-product-media-container]",
+        ".product__media-list",
+        ".featured-media",
+        ".media-gallery",
+        ".product-main-media"
+      ];
+
+      var mediaElement = null;
+
+      for (var i = 0; i < selectors.length; i++) {
+        var candidate = document.querySelector(selectors[i]);
+        if (candidate) {
+          mediaElement = candidate;
+          break;
+        }
+      }
+
+      if (!mediaElement) {
+        var anyImg = document.querySelector("main img, .product img, img");
+        if (anyImg) {
+          mediaElement = anyImg;
+        }
+      }
+
+      if (mediaElement) {
+        console.log("[BundleLabel] attaching badge to product media element:", mediaElement);
+        attachBadgeToElement(mediaElement);
+      } else {
+        console.log("[BundleLabel] no product media element found after all attempts");
+      }
+    }
+
+    function getProductGidFromCard(card) {
+      if (card.dataset.productId) {
+        return getProductGidFromId(card.dataset.productId);
+      }
+
+      var link = card.querySelector('a[href*="/products/"]');
+      if (!link) return null;
+
+      return null;
+    }
+
+    function handleProductCards() {
+      if (!showOnCollection) return;
+
+      var cards = document.querySelectorAll(
+        '[data-has-bundle="true"], [data-bundle-label="true"], .product-card--has-bundle, [data-product-id]'
+      );
+
+      if (!cards.length) return;
+
+      cards.forEach(function (card) {
+        if (card.querySelector(".bundle-label-badge")) return;
+
+        var gid = getProductGidFromCard(card);
+        var hasBundle = false;
+
+        if (gid && bundledProductGids.has(gid)) {
+          hasBundle = true;
+        }
+
+        if (!hasBundle && card.dataset.hasBundle === "true") {
+          hasBundle = true;
+        }
+
+        if (!hasBundle) return;
+
+        var mediaElement =
+          card.querySelector("img, .card__media, .product-card__image, .media, .product-image") || card;
+        attachBadgeToElement(mediaElement);
+      });
+    }
+
+    function observeDOMChanges() {
+      var observer = new MutationObserver(function (mutations) {
+        var shouldRecheck = false;
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].type === "childList" && mutations[i].addedNodes.length > 0) {
+            shouldRecheck = true;
+            break;
+          }
+        }
+        if (shouldRecheck) {
+          handleProductCards();
+        }
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+    }
+
+    function fetchBundledGidsAndRun() {
+      fetch("/apps/bundle-label/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}) // body trống, proxy không cần productIds
+      })
+        .then(function (res) {
+          console.log("[BundleLabel] proxy status:", res.status);
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.bundledProductGids)) {
+            console.log("[BundleLabel] invalid proxy data:", data);
+            return;
+          }
+
+          bundledProductGids = new Set(data.bundledProductGids || []);
+          console.log("[BundleLabel] bundledProductGids (from proxy):", Array.from(bundledProductGids));
+
+          handleProductPage();
+          handleProductCards();
+          observeDOMChanges();
+        })
+        .catch(function (err) {
+          console.error("[BundleLabel] proxy error:", err);
+        });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fetchBundledGidsAndRun);
+    } else {
+      fetchBundledGidsAndRun();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bundle Label Embed",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}

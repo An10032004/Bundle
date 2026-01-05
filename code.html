@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bundle Label Admin Settings - Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#008060","primary-hover": "#004c3f",
+                        "surface": "#ffffff",
+                        "surface-subdued": "#f1f2f3",
+                        "text-main": "#202223",
+                        "text-subdued": "#6d7175",
+                        "border-subdued": "#dfe3e8",
+                        "border-focus": "#008060",
+                        "critical": "#d82c0d",
+                        "warning": "#ffc453",
+                        "highlight": "#5c6ac4",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "card": "0 0 5px rgba(23, 24, 24, 0.05), 0 1px 2px rgba(0, 0, 0, 0.15)",
+                        "popover": "0 3px 6px -3px rgba(23, 24, 24, 0.08), 0 8px 20px -4px rgba(23, 24, 24, 0.12)",
+                    },
+                    borderRadius: {
+                        "polaris": "0.5rem",
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dfe3e8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #919eab;
+        }.polaris-input {
+            @apply w-full rounded-polaris border-border-subdued py-2 px-3 text-sm text-text-main focus:border-primary focus:ring-1 focus:ring-primary transition-shadow;
+        }
+        .polaris-label {
+            @apply block text-sm font-medium text-text-main mb-1;
+        }
+        .color-swatch-wrapper:focus-within {
+            @apply ring-1 ring-primary ring-offset-1;
+        }
+    </style>
+</head>
+<body class="bg-surface-subdued font-display text-text-main antialiased min-h-screen flex flex-col">
+<header class="bg-[#1a1a1a] text-white sticky top-0 z-50 shadow-sm h-14 flex items-center px-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 cursor-pointer">
+<div class="size-8 rounded bg-[#303030] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-[#aeb4b9]">shopping_bag</span>
+</div>
+<span class="font-medium text-sm text-[#e3e5e7]">My Shopify Store</span>
+</div>
+<div class="h-6 w-px bg-[#4a4a4a] mx-2"></div>
+<div class="flex items-center gap-2 text-[#aeb4b9] hover:text-white cursor-pointer transition-colors">
+<span class="text-sm">Apps</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-sm text-white font-medium">Bundle Manager</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative bg-[#303030] rounded px-2 py-1 flex items-center gap-2 text-[#aeb4b9] w-64 border border-[#4a4a4a]">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span class="text-sm">Search</span>
+<span class="ml-auto text-xs border border-[#5c5f62] px-1 rounded bg-[#202123]">Ctrl K</span>
+</div>
+<div class="size-8 rounded-full bg-gradient-to-tr from-green-400 to-blue-500 flex items-center justify-center text-xs font-bold text-white shadow-inner cursor-pointer">
+                JS
+            </div>
+</div>
+</header>
+<main class="flex-1 max-w-[1100px] w-full mx-auto py-8 px-4 sm:px-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div class="flex items-center gap-4">
+<a class="p-2 -ml-2 rounded hover:bg-black/5 text-text-subdued transition-colors" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h1 class="text-2xl font-bold text-text-main">Bundle Label Settings</h1>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-polaris border border-border-subdued bg-surface text-sm font-medium text-text-main hover:bg-gray-50 shadow-sm transition-colors">Discard changes</button>
+<button class="px-4 py-2 rounded-polaris bg-primary text-sm font-medium text-white hover:bg-primary-hover shadow-sm transition-colors">Save</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-7 space-y-6">
+<div class="bg-surface rounded-polaris shadow-card p-5">
+<h2 class="text-base font-semibold mb-4">Label Content</h2>
+<div class="space-y-4">
+<div>
+<label class="polaris-label" for="label-text">Label Text</label>
+<input class="polaris-input" id="label-text" placeholder="e.g. Bundle, Set, Pack" type="text" value="Bundle"/>
+<p class="text-xs text-text-subdued mt-1">Text displayed on the product card badge.</p>
+</div>
+<div>
+<label class="polaris-label" for="badge-icon">Icon</label>
+<div class="relative">
+<select class="polaris-input appearance-none bg-no-repeat bg-[right_0.75rem_center]" id="badge-icon">
+<option selected="" value="inventory_2">Box (Default)</option>
+<option value="sell">Tag</option>
+<option value="local_offer">Offer</option>
+<option value="redeem">Gift</option>
+<option value="shopping_bag">Bag</option>
+<option value="none">No Icon</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-subdued text-lg">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface rounded-polaris shadow-card p-5">
+<h2 class="text-base font-semibold mb-4">Appearance</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="polaris-label">Background Color</label>
+<div class="flex gap-2 items-center">
+<div class="color-swatch-wrapper p-1 border border-border-subdued rounded-polaris cursor-pointer bg-white w-full flex items-center gap-2 h-[38px]">
+<div class="size-6 rounded border border-gray-200 bg-[#2bee79] shrink-0"></div>
+<span class="text-sm flex-1 font-mono text-text-subdued uppercase">#2bee79</span>
+</div>
+</div>
+</div>
+<div>
+<label class="polaris-label">Text Color</label>
+<div class="flex gap-2 items-center">
+<div class="color-swatch-wrapper p-1 border border-border-subdued rounded-polaris cursor-pointer bg-white w-full flex items-center gap-2 h-[38px]">
+<div class="size-6 rounded border border-gray-200 bg-[#102217] shrink-0"></div>
+<span class="text-sm flex-1 font-mono text-text-subdued uppercase">#102217</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="polaris-label">Position</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="border border-primary bg-primary/5 text-primary text-sm font-medium py-2 rounded-polaris transition-colors">Top Left</button>
+<button class="border border-border-subdued hover:bg-gray-50 text-text-subdued text-sm font-medium py-2 rounded-polaris transition-colors">Top Right</button>
+<button class="border border-border-subdued hover:bg-gray-50 text-text-subdued text-sm font-medium py-2 rounded-polaris transition-colors">Bottom Left</button>
+</div>
+</div>
+<div>
+<label class="polaris-label">Shape</label>
+<div class="flex gap-4">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary border-gray-300" name="shape" type="radio"/>
+<span class="text-sm">Rounded (Default)</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary border-gray-300" name="shape" type="radio"/>
+<span class="text-sm">Square</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary border-gray-300" name="shape" type="radio"/>
+<span class="text-sm">Pill</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface rounded-polaris shadow-card p-5">
+<h2 class="text-base font-semibold mb-4">Visibility Rules</h2>
+<div class="space-y-3">
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 rounded border-border-subdued text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<span class="block text-sm font-medium text-text-main group-hover:text-primary transition-colors">Show on Collection Pages</span>
+<span class="block text-xs text-text-subdued">Display the label on grid items in collection views.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 rounded border-border-subdued text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<span class="block text-sm font-medium text-text-main group-hover:text-primary transition-colors">Show on Product Page</span>
+<span class="block text-xs text-text-subdued">Display the label on the main product image.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="sticky top-20 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-wider text-text-subdued">Live Preview</h3>
+<span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium border border-green-200 flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                            Live
+                        </span>
+</div>
+<div class="bg-white rounded-lg shadow-lg border border-border-subdued overflow-hidden">
+<div class="bg-gray-50 border-b border-border-subdued px-3 py-2 flex items-center gap-2">
+<div class="flex gap-1.5">
+<div class="size-2.5 rounded-full bg-red-400"></div>
+<div class="size-2.5 rounded-full bg-yellow-400"></div>
+<div class="size-2.5 rounded-full bg-green-400"></div>
+</div>
+<div class="flex-1 bg-white border border-gray-200 rounded h-5 mx-2"></div>
+</div>
+<div class="p-6 bg-white min-h-[400px] flex flex-col items-center justify-center">
+<div class="w-full max-w-[280px] group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100 shadow-sm border border-gray-100">
+<div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2bee79] text-[#102217] px-2.5 py-1.5 rounded-md shadow-sm transition-all duration-300" id="preview-badge">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+<img alt="Set of skincare bottles and brushes arranged on a minimalist white surface" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj6tcUhkgU9FATz14y3l3PkyyUI-AulXcjFcDqXXjwSF_fwWM6_jYJpOnkusF3NaG6cZLKtBmKLDqxjto5KwpTpqMCgde_SIh9SYSQj-lG0h9lUpBWlLhycUTlmlYS6xJsSipKGYC9tVuVDB2Pu8ikeltBF1G-kipqKfGZHv7C3f4TjoWYCDCosX-0zV9OyRnxRYfjYxObot-DXaiUjkCMgGXmIkEXXbHOmsA2z7lLHB8wNwc0EVX2ElQAj2Xc8fiDLG3A7nr7Qg"/>
+<div class="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-100 lg:translate-y-4 lg:opacity-0 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-300">
+<button class="w-full bg-white text-text-main border border-border-subdued font-bold py-2 px-4 rounded-lg shadow-sm text-sm">
+                                            Quick Add
+                                        </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-4 w-3/4 bg-gray-200 rounded animate-pulse mb-1"></div>
+<div class="flex items-center gap-2">
+<div class="h-4 w-12 bg-gray-200 rounded animate-pulse"></div>
+<div class="h-4 w-12 bg-gray-100 rounded animate-pulse"></div>
+</div>
+</div>
+</div>
+<p class="text-center text-xs text-text-subdued mt-8 max-w-[200px]">
+                                This is how your bundle label will appear on your store's collection page.
+                            </p>
+</div>
+</div>
+<div class="flex justify-center gap-2">
+<button class="p-2 rounded hover:bg-white text-text-main shadow-sm bg-surface border border-border-subdued transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">desktop_windows</span>
+</button>
+<button class="p-2 rounded hover:bg-white text-text-subdued hover:text-text-main transition-all">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="max-w-[1100px] mx-auto px-4 py-6 w-full text-center">
+<p class="text-xs text-text-subdued">Need help setting up bundles? <a class="text-primary hover:underline" href="#">Check our documentation</a> or <a class="text-primary hover:underline" href="#">contact support</a>.</p>
+</div>
+
+</body></html>

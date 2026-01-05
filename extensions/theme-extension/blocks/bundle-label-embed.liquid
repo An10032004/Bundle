@@ -1,0 +1,352 @@
+{%- assign settings_meta = shop.metafields.custom.bundle_label_settings -%}
+{%- assign settings_source = settings_meta.value | default: '{}' -%}
+
+<script>
+(function () {
+  console.log("[BundleLabel] Initializing Bundle Label Embed");
+
+  // --- 1. Settings & Data Setup ---
+  var rawSettings = {{ settings_source | json }};
+  var settings = {};
+
+  if (rawSettings && typeof rawSettings === "string") {
+    try {
+      settings = JSON.parse(rawSettings) || {};
+    } catch (e) {
+      settings = {};
+    }
+  } else if (rawSettings && typeof rawSettings === "object") {
+    settings = rawSettings;
+  }
+
+  // Default global label configuration
+  var globalLabelConfig = {
+    id: "default",
+    text: settings.labelText || "Bundle",
+    bgColor: settings.bgColor || "#2bee79",
+    textColor: settings.textColor || "#102217",
+    shape: settings.shape || "rounded",
+    position: settings.position || "top-left",
+    icon: "tag", // Default icon if none specified
+    showOnPDP: settings.showOnProduct !== false,
+    showOnCollection: settings.showOnCollection !== false
+  };
+
+  let bundleData = {}; // Map<Handle, Label[]>
+  let lazyObserver;
+
+  // --- 2. Icon Helper ---
+  function getIconSvg(type) {
+    if (!type || type === "none") return "";
+    const svgs = {
+      star: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.928 5.928 6.072.886-4.394 4.272 1.037 6.048L10 15.276 4.357 18.134l1.037-6.048L1 7.814l6.072-.886L10 1z"/></svg>',
+      tag: '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v4.586a1.5 1.5 0 0 0 .44 1.06l8.914 8.915a1.5 1.5 0 0 0 2.122 0l4.585-4.586a1.5 1.5 0 0 0 0-2.121L9.146 2.44A1.5 1.5 0 0 0 8.086 2H3.5ZM5.5 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>',
+      bolt: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M11.5 1L2 11h6v8l9.5-10h-6V1z"/></svg>',
+      heart: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3.22l-.61-.6a5.5 5.5 0 00-7.78 7.77L10 18.78l8.39-8.4a5.5 5.5 0 00-7.78-7.77l-.61.61z"/></svg>',
+      check: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>',
+      fire: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.35 1.01a.5.5 0 0 0-.7 0C8.33 2.3 2 8.44 2 12.5a8 8 0 1 0 16 0c0-4.06-6.33-10.2-7.65-11.49ZM10 18a5.5 5.5 0 1 1 0-11c0 1.5-1 3-2.5 4.5 2 1 2.5 3.5 2.5 6.5Z"/></svg>',
+      discount: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm.75 11h-1.5v-1.5h1.5V13zm0-3h-1.5V6h1.5v4z"/></svg>',
+      alert: '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm.75 11h-1.5v-1.5h1.5V13zm0-3h-1.5V6h1.5v4z"/></svg>',
+      info: '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-11.25a.75.75 0 0 0-1.5 0v4.5a.75.75 0 0 0 1.5 0v-4.5Zm-.75 7.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>',
+    };
+    return svgs[type] || "";
+  }
+
+  
+  async function init() {
+    // Lazy Observer Setup
+    if ('IntersectionObserver' in window) {
+      lazyObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  const target = entry.target;
+                  const labels = target._bundleLabels;
+                  if (labels) {
+                      applyLabelToTarget(target, labels, false);
+                  }
+                  observer.unobserve(target);
+                  target._bundleLabels = null;
+              }
+          });
+      }, { rootMargin: "200px 0px", threshold: 0.01 });
+    }
+
+    try {
+      // Fetch Data from our existing backend
+      const res = await fetch("/apps/bundle-label/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({})
+      });
+      
+      if (!res.ok) throw new Error("API Check Failed");
+      const data = await res.json();
+      
+      const handles = data.bundledProductHandles || [];
+      
+      handles.forEach(h => {
+          if(h) bundleData[h] = [globalLabelConfig];
+      });
+
+      if (data.bundledProductGids) {
+          data.bundledProductGids.forEach(gid => {
+
+          });
+      }
+
+      console.log("[BundleLabel] Loaded", Object.keys(bundleData).length, "products.");
+
+      runEngine();
+      observe();
+
+    } catch (e) {
+      console.error("[BundleLabel] Init Error:", e);
+    }
+  }
+
+  function runEngine() {
+    scanAllProducts(); 
+    if (window.location.pathname.includes("/products/")) {
+      setTimeout(injectPDPLabel, 500);
+      setTimeout(injectPDPLabel, 2000);
+    }
+  }
+
+  function scanAllProducts() {
+    if (!globalLabelConfig.showOnCollection) return;
+
+    const allLinks = document.querySelectorAll('a[href*="/products/"]');
+    
+    allLinks.forEach((link) => {
+      // Check Cache
+      if (link.dataset.bundleProcessed === "true") return;
+
+      link.dataset.bundleProcessed = "true";
+
+      if (link.closest('.cart, #cart, .cart-items, .cart-drawer, [id*="cart"], .dhd-bundle-section')) return;
+
+      const href = link.getAttribute("href");
+      const match = href.match(/\/products\/([^/?#]+)/);
+      if (!match) return;
+      const handle = match[1];
+
+      if (bundleData[handle]) {
+        queueForProcessing(handle, link, bundleData[handle]);
+      }
+    });
+  }
+
+  function queueForProcessing(handle, link, labels) {
+    let img = link.querySelector("img");
+
+    if (!img) {
+      const card = link.closest(".card, .product-card, .grid-view-item, .product-item, .collection-product-card");
+      if (card) {
+        img = card.querySelector(".media img, .card__media img, .product-card__image img") || card.querySelector("img");
+      }
+    }
+
+    if (!img) return;
+
+    let target = img.parentElement;
+
+    while (target && (target.tagName === "IMG" || target.tagName === "PICTURE")) {
+      target = target.parentElement;
+    }
+
+    let safeTarget = target;
+    let attempts = 0;
+    const validTags = ["DIV", "A", "LI", "FIGURE", "TD", "ARTICLE", "SECTION"];
+
+    while (safeTarget && !validTags.includes(safeTarget.tagName) && attempts < 3) {
+      if (safeTarget.parentElement) {
+        safeTarget = safeTarget.parentElement;
+        attempts++;
+      } else {
+        break;
+      }
+    }
+
+    if (safeTarget && validTags.includes(safeTarget.tagName)) {
+      target = safeTarget;
+    }
+
+    if (!target) return;
+
+    // 4. Lazy Apply
+    target._bundleLabels = labels;
+    if (lazyObserver) {
+        lazyObserver.observe(target);
+    } else {
+        applyLabelToTarget(target, labels, false);
+    }
+  }
+
+  function injectPDPLabel() {
+    if (!globalLabelConfig.showOnPDP) return;
+
+    const match = window.location.pathname.match(/\/products\/([^/?]+)/);
+    if (!match) return;
+    const handle = match[1];
+    
+    // Check if this handle is bundled
+    const labels = bundleData[handle];
+    if (!labels) return;
+
+    // Find candidates
+    const candidates = Array.from(
+      document.querySelectorAll(
+        ".product__media img, .product-single__media img, .product-gallery img, [data-product-media-wrapper] img, .product__media-list img, .product-images img"
+      ),
+    );
+
+    // Filter visible
+    let visibleImages = candidates.filter((img) => {
+      const style = window.getComputedStyle(img);
+      return (
+        img.offsetWidth > 50 &&
+        img.offsetHeight > 50 &&
+        style.display !== "none" &&
+        style.visibility !== "hidden" &&
+        style.opacity !== "0"
+      );
+    });
+
+    // Fallback
+    if (visibleImages.length === 0) {
+      visibleImages = Array.from(document.querySelectorAll("img")).filter(
+        (img) => img.offsetWidth > 250
+      );
+    }
+
+    if (visibleImages.length === 0) return;
+
+    // Prioritize active image
+    let mainImg = visibleImages.find((img) =>
+      img.closest(".is-active, .swiper-slide-active, .product__media-item--variant-active, .active")
+    );
+
+    if (!mainImg) {
+      mainImg = visibleImages[0];
+    }
+
+    // Find Target
+    let target = mainImg.parentElement;
+    while (target && (target.tagName === "IMG" || target.tagName === "PICTURE")) {
+      target = target.parentElement;
+    }
+
+    const container = mainImg.closest('.product__media-item, [class*="media"], [class*="gallery"], [class*="image"]');
+    if (container && container.tagName !== "IMG") target = container;
+
+    if (target) {
+      applyLabelToTarget(target, labels, true);
+    }
+  }
+
+  function applyLabelToTarget(wrapper, labels, isPDP = false) {
+    if (!wrapper) return;
+
+    let actualWrapper = wrapper;
+    let computedStyle = window.getComputedStyle(actualWrapper);
+    
+    // Fix: display contents
+    if (computedStyle.display === "contents") {
+        actualWrapper = actualWrapper.parentElement;
+        computedStyle = window.getComputedStyle(actualWrapper);
+    }
+
+    // Fix: position
+    if (actualWrapper.style.position !== "relative" && computedStyle.position === "static") {
+      actualWrapper.style.setProperty("position", "relative", "important");
+    }
+    
+    // Fix: Inline links
+    if (actualWrapper.tagName === "A" && computedStyle.display === "inline") {
+        actualWrapper.style.setProperty("display", "inline-block", "important");
+    }
+
+    // Check duplicates
+    if (actualWrapper.querySelector(".bundle-label-badge")) return;
+
+    // Render Labels
+    const usedOffsets = { "top-left": 10, "top-right": 10, "bottom-left": 10, "bottom-right": 10 };
+    const isSmall = actualWrapper.offsetWidth < 180;
+
+    labels.forEach((label) => {
+      const pos = label.position || "top-left";
+      const el = document.createElement("div");
+      el.className = `bundle-label-badge`;
+      
+      const iconSvg = getIconSvg(label.icon);
+      const fontSize = isPDP ? "12px" : isSmall ? "10px" : "10px";
+      const padding = isPDP ? "5px 12px" : isSmall ? "3px 7px" : "3px 8px";
+      const iconSize = isPDP ? "16px" : isSmall ? "12px" : "13px";
+
+      el.style.cssText = `
+        position: absolute !important;
+        z-index: 20 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: none !important;
+        gap: 5px;
+        background-color: ${label.bgColor};
+        color: ${label.textColor};
+        padding: ${padding};
+        font-size: ${fontSize};
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: ${label.shape === 'pill' ? '50px' : '4px'};
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        line-height: 1.2;
+        white-space: nowrap;
+        font-family: inherit;
+        box-sizing: border-box;
+        margin: 0;
+      `;
+
+      // Positioning logic from V5
+      const parts = pos.split("-");
+      // Safety check for valid position keys
+      if (parts.length === 2 && usedOffsets[pos] !== undefined) {
+          el.style[parts[0]] = `${usedOffsets[pos]}px`;
+          el.style[parts[1]] = isPDP ? "20px" : "8px";
+      } else {
+          el.style.top = "10px";
+          el.style.left = "8px";
+      }
+
+      el.innerHTML = `${iconSvg ? `<span style="display:flex; width:${iconSize}; height:${iconSize}; align-items:center;">${iconSvg}</span>` : ""}<span>${label.text}</span>`;
+
+      actualWrapper.appendChild(el);
+      if (usedOffsets[pos]) usedOffsets[pos] += isPDP ? 40 : 30; // Stack offset
+    });
+  }
+
+  function observe() {
+    let timeout;
+    const observer = new MutationObserver(() => {
+      clearTimeout(timeout);
+      timeout = setTimeout(runEngine, 600);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Bundle Label Embed",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}

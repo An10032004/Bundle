@@ -1,0 +1,42 @@
+<div id="bundle-list-root">
+  <p>Loading bundles...</p>
+</div>
+
+<script>
+  (function(){
+    const root = document.getElementById('bundle-list-root');
+    fetch('/apps/bundles')
+      .then((r) => r.json())
+      .then((bundles) => {
+        if (!Array.isArray(bundles)) {
+          root.innerHTML = '<p>No bundles available</p>';
+          return;
+        }
+        const ul = document.createElement('div');
+        ul.style.display = 'grid';
+        ul.style.gridTemplateColumns = 'repeat(auto-fill,minmax(220px,1fr))';
+        ul.style.gap = '16px';
+
+        bundles.forEach((b) => {
+          const card = document.createElement('div');
+          card.style.border = '1px solid #eee';
+          card.style.padding = '12px';
+          card.style.borderRadius = '8px';
+          card.innerHTML = `
+            <h3 style="margin:0 0 8px 0">${b.name}</h3>
+            <div style="color:#666;margin-bottom:8px">${b.description || ''}</div>
+            <div style="font-weight:600">${b.bundlePrice?.toFixed(2) || b.originalPrice?.toFixed(2)} ${'USD'}</div>
+            <a href="/apps/bundles/${b.id}" style="display:inline-block;margin-top:8px;color:#0366d6">View</a>
+          `;
+          ul.appendChild(card);
+        });
+
+        root.innerHTML = '';
+        root.appendChild(ul);
+      })
+      .catch((err) => {
+        console.error('Failed to fetch bundles', err);
+        root.innerHTML = '<p>Failed to load bundles</p>';
+      });
+  })();
+</script>

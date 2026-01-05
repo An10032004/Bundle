@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Collection Page - Summer Essentials</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee79",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102217",
+                        "text-main": "#111814",
+                        "text-secondary": "#618971",
+                        "border-color": "#dbe6df",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dbe6df;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #618971;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased min-h-screen flex flex-col">
+<header class="bg-white sticky top-0 z-50 border-b border-solid border-border-color">
+<div class="px-4 md:px-10 py-3 flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main cursor-pointer">
+<div class="size-8 rounded bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-xl">storefront</span>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">Shopify Store</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-9">
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Summer Essentials</a>
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Sale</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8 items-center">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64 flex-1">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full group bg-[#f0f4f2] focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<div class="text-text-secondary flex border-none items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search products..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex md:hidden items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute top-1 right-1 h-2.5 w-2.5 bg-primary rounded-full border-2 border-white"></span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+<button class="flex lg:hidden items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f2] text-text-main hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col max-w-[1280px] w-full">
+<div class="flex flex-wrap gap-2 px-0 py-2 mb-4">
+<a class="text-text-secondary text-sm font-medium leading-normal hover:underline hover:text-primary" href="#">Home</a>
+<span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+<a class="text-text-secondary text-sm font-medium leading-normal hover:underline hover:text-primary" href="#">Collections</a>
+<span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+<span class="text-text-main text-sm font-medium leading-normal">Summer Essentials</span>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex min-w-72 flex-col gap-3">
+<h1 class="text-text-main text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Summer Essentials</h1>
+<p class="text-text-secondary text-base font-normal leading-normal max-w-2xl">
+                        Discover our curated selection of summer must-haves. Save big with our exclusive product bundles designed for your perfect vacation.
+                    </p>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<aside class="w-full lg:w-64 shrink-0 space-y-4">
+<h3 class="text-text-main font-bold text-lg mb-4 lg:hidden">Filters</h3>
+<div class="flex flex-col gap-3">
+<details class="flex flex-col rounded-lg border border-border-color bg-white px-4 py-2 group" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2 list-none">
+<p class="text-text-main text-sm font-medium leading-normal">Price</p>
+<span class="material-symbols-outlined text-text-main text-[20px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-2 pb-2">
+<div class="flex items-center gap-2 mb-2">
+<input class="rounded border-border-color text-primary focus:ring-primary/50" id="price-1" type="checkbox"/>
+<label class="text-sm text-text-secondary" for="price-1">$0 - $25</label>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<input class="rounded border-border-color text-primary focus:ring-primary/50" id="price-2" type="checkbox"/>
+<label class="text-sm text-text-secondary" for="price-2">$25 - $50</label>
+</div>
+<div class="flex items-center gap-2">
+<input class="rounded border-border-color text-primary focus:ring-primary/50" id="price-3" type="checkbox"/>
+<label class="text-sm text-text-secondary" for="price-3">$50+</label>
+</div>
+</div>
+</details>
+<details class="flex flex-col rounded-lg border border-border-color bg-white px-4 py-2 group" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2 list-none">
+<p class="text-text-main text-sm font-medium leading-normal">Type</p>
+<span class="material-symbols-outlined text-text-main text-[20px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-2 pb-2">
+<div class="flex items-center gap-2 mb-2">
+<input class="rounded border-border-color text-primary focus:ring-primary/50" id="type-bundle" type="checkbox"/>
+<label class="text-sm text-text-main font-semibold flex items-center gap-1" for="type-bundle">
+                                        Bundles <span class="text-[10px] bg-primary/20 text-text-main px-1.5 py-0.5 rounded-full">New</span>
+</label>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<input class="rounded border-border-color text-primary focus:ring-primary/50" id="type-single" type="checkbox"/>
+<label class="text-sm text-text-secondary" for="type-single">Single Items</label>
+</div>
+</div>
+</details>
+<details class="flex flex-col rounded-lg border border-border-color bg-white px-4 py-2 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2 list-none">
+<p class="text-text-main text-sm font-medium leading-normal">Availability</p>
+<span class="material-symbols-outlined text-text-main text-[20px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-2 pb-2">
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-border-color text-primary focus:ring-primary/50" id="avail-stock" type="checkbox"/>
+<label class="text-sm text-text-secondary" for="avail-stock">In Stock</label>
+</div>
+</div>
+</details>
+</div>
+</aside>
+<div class="flex-1 flex flex-col">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<p class="text-text-secondary text-sm">Showing 8 products</p>
+<div class="flex items-center gap-4">
+<label class="flex items-center gap-2">
+<span class="text-text-main text-sm font-medium">Sort by:</span>
+<div class="relative">
+<select class="appearance-none pl-3 pr-8 py-2 bg-white border border-border-color rounded-lg text-sm text-text-main focus:outline-none focus:border-primary cursor-pointer min-w-[140px]">
+<option>Featured</option>
+<option>Best Selling</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none text-lg">expand_more</span>
+</div>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1.5">
+<div class="flex items-center gap-1 bg-[#ef4444] text-white px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">percent</span>
+<span class="text-xs font-bold uppercase tracking-wider">Sale</span>
+</div>
+<div class="flex items-center gap-1 bg-primary text-background-dark px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+</div>
+<img alt="Set of skincare bottles and brushes arranged on a minimalist white surface" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Skincare bundle set on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj6tcUhkgU9FATz14y3l3PkyyUI-AulXcjFcDqXXjwSF_fwWM6_jYJpOnkusF3NaG6cZLKtBmKLDqxjto5KwpTpqMCgde_SIh9SYSQj-lG0h9lUpBWlLhycUTlmlYS6xJsSipKGYC9tVuVDB2Pu8ikeltBF1G-kipqKfGZHv7C3f4TjoWYCDCosX-0zV9OyRnxRYfjYxObot-DXaiUjkCMgGXmIkEXXbHOmsA2z7lLHB8wNwc0EVX2ElQAj2Xc8fiDLG3A7nr7Qg"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">The Complete Spa Kit</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">$45.00</span>
+<span class="text-xs text-text-secondary line-through">$60.00</span>
+<span class="text-xs font-medium text-[#2bee79] dark:text-[#2bee79]">Save 25%</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1.5">
+<div class="flex items-center gap-1 bg-[#2563eb] text-white px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">new_releases</span>
+<span class="text-xs font-bold uppercase tracking-wider">New</span>
+</div>
+</div>
+<img alt="Single amber glass bottle of daily moisturizer on a stone surface" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Daily moisturizer bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjZoMfmN_dD0TkaXibqhhY9m6_VkbbCANvMIuF2d734CMXjmlfKy4_MemxM91ioEuliha7EgFqpuiy5DklQepvi4bWKJiY1quraotbwnkmdWbdgY-wXxVsOJPqXYqO3UhAVcgF5-kjYKqB-3tydIxbGiyT5eGTYBTk80_t_N7O90si4vgmXzvwmnTWhlG-0rRP1rh7z3sCc6jxC2LKZTQ7jk_Hcdrx68I2aQsXApvXw_fNJRutaYdqt9fc9D8Hm0q9QRnj9wwxCw"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">Daily Moisturizer</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-normal text-text-main">$15.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1.5">
+<div class="flex items-center gap-1 bg-[#1f2937] text-white px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+<span class="text-xs font-bold uppercase tracking-wider">Limited</span>
+</div>
+<div class="flex items-center gap-1 bg-primary text-background-dark px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+</div>
+<img alt="Travel bag with sunglasses and lotion laid out on a towel" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Weekend getaway travel set" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsbpw-HEqoW52Kdfdr8UBk8u2xDlcyCxpRhZkZ1x-zHDwNP9tXLgOFupsCS5eN_2xPt7etktnrtKR65sYDgfYwwSubDsBT5IC0qvQTmZDL4pH3PWkqIH7UMUf3eEMDN8viSCIHR19_9uKm6rV15EUyjWol1pBmEmG2Pkl6_i7LdGqTkIpA0gSykhWZ-H5o9Rr18MFNU1YFMKoksKcwOLUcnAj_7EXA6NfGS547bT-YJHA1WAy2KjmYekpXJ9Ssb8UtxhpenULqVQ"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">Weekend Getaway Set</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">$80.00</span>
+<span class="text-xs text-text-secondary line-through">$95.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1.5">
+<div class="flex items-center gap-1 bg-[#f59e0b] text-white px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="text-xs font-bold uppercase tracking-wider">Best Seller</span>
+</div>
+</div>
+<img alt="Yellow tube of sunscreen lotion standing upright" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Sunscreen SPF 50 tube" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbCpDZsxvzaXgTa_qKJhuY5zECwMi8QamgQJPhw6roX1D6vqcBROoysj24FeGgEc-F3aVPmd76jdQeoPxWJZZSoZ9lqsB_-DGe23zpSM794d_hPLL0XfPU7HvNHfzuanG-OZBZrb38yLWkYFWKBwmxzhQEMPUnrCbWf8xODIfUUXtBlKqppT_L3Cn2hjd_XludjIWJKj2KL5sh-b4To5W4M9ZcooerCa7jZImhwznpBZQucs88yjfAZh2FwZrQ8UFjrbG7t-gwEw"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">Sunscreen SPF 50</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-normal text-text-main">$22.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-primary text-background-dark px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+<img alt="Three cosmetic bottles lined up neatly showing a routine set" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Morning skincare routine trio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu6v-0E-qFfUISWpsV0k5GO6HtmGWQQWVxdi22NG__MLtTJ5zAxUjjErCdEv4B1MpcMMlbcQH-oIlNLY8Po6lANUS0SsnCp4OgJ7VtEWtQfXJA1MOZndJzjI1oUwjHj86wmJho1aMLkEVX-tX0uz_P5NHnsmxmwEJrmCyL4z2HYJBywaNz3HQEd57IJZv059kcalZHPqUacF1NMyMk51N8chkvo4MStgm9pTjDT1r1mxa3lRZvnZ351AOtTweh_gwWC3n_0U2XsA"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">Morning Routine Trio</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">$65.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<img alt="Small jar of lip balm on a pastel background" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Hydrating lip balm jar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeo2r-wk4N9XqXYI6I1SIVYsmRXGuXxnsYEfXcj2yq2nrARtp8rgGqKwGZ27iHCciJI-TUDP3OCfmylExwMyJx9kUz71KkFcwB5vwW8Bi8-6EGsfnpEstD5VIBdqnUJDLYQBPhejVpqfeJqI3GtiPDYfC3RKf29-wXXTvyZFnGjxO6_DPuDVWltojnFl_BQXQOgbWtxEiOzTxEM_up78j0G0AteJ33eokwgsvDoJ32id3tnV1iUws7H7a-kteI64Q1-P8kGHaJ7w"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">Hydrating Lip Balm</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-normal text-text-main">$8.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<div class="absolute top-2 left-2 z-10 flex flex-col items-start gap-1.5">
+<div class="flex items-center gap-1 bg-[#2563eb] text-white px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">new_releases</span>
+<span class="text-xs font-bold uppercase tracking-wider">New</span>
+</div>
+<div class="flex items-center gap-1 bg-primary text-background-dark px-2.5 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-wider">Bundle</span>
+</div>
+</div>
+<img alt="Collection of beach towels, hat and bag on sand" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Family beach pack with towels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2r3bh2ui3iBYbQVWT72RtjnYfiFKqc1jdCDL3URMT5n2dmWKFnbcHF9wRyEpZ5uLSC0GvasLp1goyyJJMUr7mnueDvef6mA7xwoRmOD0SoJRBNlgxyBOwDYuDUJzJvibbXJId7CJVjoTSi7HqssvsxRv-CU9_fi2fPMiE3B7eKSbUvrUPejaOLhyz3xMu_dx9WuK7ZFfsyMwNQkZys-e6mB-2pKw831BZyWh4yhW165WjR2rmPSUvMEq1Ui7LzarGnS7LPqWkiA"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">Family Beach Pack</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">$120.00</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col gap-3">
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-gray-100">
+<img alt="Green aloe vera gel bottle with aloe plant leaf" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="After sun aloe vera gel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZJlj-fr4xJmuxrIzu7aMMbuZaoRfNW7E_TFVZRr88kSqWVvmuNtKaGfHeS55Eg0dQ_53QyHst2L7hdqwD4rqsrtVFKlGd5iBW-JOiMV2ILspJfEoy3fsJybp25th30g7MfQTX36PUERtB9j4KbPJvGWW1znPpKAP7AupMKcSeCS8fD4qfNwtcJzgg0S_lNsfN6TbR3fwTlfzbK1wgvuwAiazDqWSI9sbAbvFKvDKCb8ZWj26U0T_6W0Xm2AJ49JdwX93vWVbXAg"/>
+<div class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hidden lg:block">
+<button class="w-full bg-white text-text-main border border-border-color font-bold py-2.5 px-4 rounded-lg shadow-sm hover:bg-primary hover:border-primary hover:text-background-dark transition-colors">
+                                        Quick Add
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-base font-medium text-text-main group-hover:underline decoration-primary decoration-2 underline-offset-4">After Sun Aloe</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm font-normal text-text-main">$12.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<nav aria-label="Pagination" class="flex items-center gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-border-color text-text-secondary hover:bg-gray-50 disabled:opacity-50">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-background-dark font-bold">1</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-border-color text-text-secondary hover:bg-gray-50 hover:text-text-main">2</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-border-color text-text-secondary hover:bg-gray-50 hover:text-text-main">3</button>
+<span class="px-2 text-text-secondary">...</span>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-border-color text-text-secondary hover:bg-gray-50 hover:text-text-main">8</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-border-color text-text-secondary hover:bg-gray-50 hover:text-text-main">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-[#f0f4f2] border-t border-border-color mt-auto">
+<div class="px-4 md:px-10 py-12 flex flex-col items-center">
+<div class="flex items-center gap-2 mb-6">
+<div class="size-6 rounded bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-sm">storefront</span>
+</div>
+<h2 class="text-text-main text-base font-bold">Shopify Store</h2>
+</div>
+<div class="flex gap-6 mb-8 text-sm text-text-secondary">
+<a class="hover:text-text-main" href="#">About Us</a>
+<a class="hover:text-text-main" href="#">Shipping</a>
+<a class="hover:text-text-main" href="#">Returns</a>
+<a class="hover:text-text-main" href="#">Contact</a>
+</div>
+<p class="text-text-secondary text-xs">© 2024 Shopify Store Demo. Powered by Shopify.</p>
+</div>
+</footer>
+</body></html>
