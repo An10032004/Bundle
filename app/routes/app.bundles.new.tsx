@@ -113,6 +113,17 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       existingProductGid: bundle.bundleProductGid || null,
     }, { createProduct: false, syncToShopMetafield: true, syncToVariants: true });
 
+    if (!result.success) {
+      console.error(
+        "[Bundle Create]  Failed to sync bundle metafields:",
+        result.error,
+      );
+      return new Response(JSON.stringify({ error: `Failed to sync metafields: ${result.error}` }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     // If a Shopify product GID was returned (only when createProduct=true), update DB. Otherwise leave empty.
     if (result.productGid) {
       await db.bundle.update({

@@ -1,6 +1,5 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { ProductItem } from "../type";
-
 export interface BundleMetafieldData {
   bundleId: string;
   name: string;
@@ -94,7 +93,7 @@ export async function createOrUpdateBundleProduct(
       image: item.image,
     }));
 
-    // 3. METAFIELD DATA CHO PRODUCT
+    // 3. METAFIELD DATA CHO PRODUCT BUNDLE PARENT
     const metafieldData: BundleMetafieldData = {
       bundleId: bundleData.bundleId,
       name: bundleData.name,
@@ -115,7 +114,7 @@ export async function createOrUpdateBundleProduct(
       endDate: bundleData.endDate,
     };
 
-    // 4. UPDATE PRODUCT BUNDLE (only if createProduct === true)
+    // 4. UPDATE PRODUCT BUNDLE (nếu đã có productGid)
     if (createProduct && bundleData.existingProductGid) {
       const response = await admin.graphql(
         `#graphql
@@ -158,8 +157,8 @@ export async function createOrUpdateBundleProduct(
 
     let productGid: string | undefined = undefined;
 
+    // 5. CREATE PRODUCT BUNDLE (createProduct === true)
     if (createProduct) {
-      // 5. CREATE PRODUCT BUNDLE (createProduct === true)
       const response = await admin.graphql(
         `#graphql
         mutation productCreate($input: ProductInput!) {
@@ -203,9 +202,9 @@ export async function createOrUpdateBundleProduct(
       }
     }
 
-    // 6. SYNC METAFIELDS (SHOP + VARIANTS)
+    // 6. SYNC METAFIELDS (SHOP + VARIANTS + PRODUCT has_bundle)
     if (syncToShopMetafield || syncToVariants) {
-      // Build bundle metadata object cho shop/variants (nhẹ hơn metafieldData)
+      // 6.0 bundleMeta nhẹ
       const bundleMeta = {
         bundleId: bundleData.bundleId,
         name: bundleData.name,
@@ -225,12 +224,9 @@ export async function createOrUpdateBundleProduct(
         })),
       };
 
-      console.log("📦 Bundle Data:", bundleMeta);
-
-      // 6.1 Sync shop-level bundles array (append or replace by bundleId)
+      // 6.1 Sync shop-level metafield custom.bundles
       if (syncToShopMetafield) {
         try {
-          // Get shop id
           const shopResp = await admin.graphql(`#graphql
             query GetShopId {
               shop {
@@ -240,9 +236,6 @@ export async function createOrUpdateBundleProduct(
           `);
           const shopData = await shopResp.json();
           const shopId = shopData?.data?.shop?.id;
-
-          console.log("🏪 Shop Response:", shopData?.data);
-          console.log("🏪 Shop ID:", shopId);
 
           if (!shopId) {
             console.error("❌ No shopId, skip syncing shop metafield");
@@ -269,15 +262,11 @@ export async function createOrUpdateBundleProduct(
             let existing: any[] = [];
 
             const raw = existingJson?.data?.shop?.metafield?.value;
-            console.log("🔍 Metafield exists:", raw ? "YES" : "NO");
 
             if (raw) {
               try {
                 existing = JSON.parse(raw);
-              } catch (e) {
-                console.warn(
-                  "⚠️ Failed to parse existing bundles metafield, reset to []",
-                );
+              } catch (_e) {
                 existing = [];
               }
             }
@@ -323,56 +312,77 @@ export async function createOrUpdateBundleProduct(
               setJson?.data?.metafieldsSet?.userErrors ?? [];
             if (userErrors.length) {
               console.error("❌ Sync Error:", userErrors);
-            } else {
-              console.log(
-                "✅ Shop metafield synced with",
-                existing.length,
-                "bundles",
-              );
             }
           }
         } catch (err) {
-          console.error(
-            "❌ Shop metafield sync error:",
-            err instanceof Error ? err.message : err,
-          );
+          console.error("❌ Shop metafield sync error:", err);
         }
       }
 
-      // 6.2 Sync per-variant metafields (normalize ownerId)
+      // 6.2 Sync variant-level bundle_info + product-level has_bundle
       if (syncToVariants) {
-        const metafieldsOps: any[] = [];
+        const metafieldsOps: any[] = [];       // cho variant.bundle_info
+        const productMetafieldsOps: any[] = []; // cho product.has_bundle
 
-        const normalizeOwnerId = (id: string | null | undefined) => {
+        const normalizeVariantId = (id: string | null | undefined) => {
           if (!id) return null;
           const s = String(id);
-          if (s.startsWith("gid://")) return s; // already a GID
+          if (s.startsWith("gid://")) return s;
           if (/^\d+$/.test(s))
             return `gid://shopify/ProductVariant/${s}`;
           return s;
         };
 
-        for (const it of bundleData.items) {
-          const rawOwner = it.variantId || it.productId;
-          const ownerId = normalizeOwnerId(rawOwner);
-          if (!ownerId) continue;
+        const normalizeProductId = (id: string | null | undefined) => {
+          if (!id) return null;
+          const s = String(id);
+          if (s.startsWith("gid://")) return s;
+          if (/^\d+$/.test(s))
+            return `gid://shopify/Product/${s}`;
+          return s;
+        };
 
-          metafieldsOps.push({
-            ownerId,
-            namespace: "custom",
-            key: "bundle_info",
-            type: "json",
-            value: JSON.stringify({
-              bundleId: bundleMeta.bundleId,
-              name: bundleMeta.name,
-              discountType: bundleMeta.discountType,
-              discountValue: bundleMeta.discountValue,
-              unitSize: 2,
-            }),
-          });
+        const productIdsSet = new Set<string>();
+
+        for (const it of bundleData.items) {
+          const variantOwnerId = normalizeVariantId(it.variantId);
+          const productOwnerId = normalizeProductId(it.productId);
+
+          // Variant-level bundle_info
+          if (variantOwnerId) {
+            metafieldsOps.push({
+              ownerId: variantOwnerId,
+              namespace: "custom",
+              key: "bundle_info",
+              type: "json",
+              value: JSON.stringify({
+                bundleId: bundleMeta.bundleId,
+                name: bundleMeta.name,
+                discountType: bundleMeta.discountType,
+                discountValue: bundleMeta.discountValue,
+              }),
+            });
+          }
+
+          // Product-level has_bundle = true
+          if (productOwnerId) {
+            productIdsSet.add(productOwnerId);
+          }
         }
 
-        if (metafieldsOps.length > 0) {
+        productIdsSet.forEach((ownerId) => {
+          productMetafieldsOps.push({
+            ownerId,
+            namespace: "custom",
+            key: "has_bundle",
+            type: "boolean",
+            value: "true",
+          });
+        });
+
+        const allOps = [...metafieldsOps, ...productMetafieldsOps];
+
+        if (allOps.length > 0) {
           try {
             const resp = await admin.graphql(
               `#graphql
@@ -382,19 +392,17 @@ export async function createOrUpdateBundleProduct(
                   userErrors { field message }
                 }
               }`,
-              { variables: { metafields: metafieldsOps } },
+              { variables: { metafields: allOps } },
             );
 
             const respJson = await resp.json();
             const userErrors =
               respJson?.data?.metafieldsSet?.userErrors ?? [];
             if (userErrors.length) {
-              console.warn("❌ Variant sync error:", userErrors);
-            } else {
-              console.log("✅ Variant metafield synced");
+              console.warn("❌ Variant/product metafield sync error:", userErrors);
             }
           } catch (err) {
-            console.error("❌ Variant sync error:", err);
+            console.error("❌ Variant/product metafield sync error:", err);
           }
         }
       }
@@ -408,6 +416,8 @@ export async function createOrUpdateBundleProduct(
     };
   }
 }
+
+
 
 // DELETE BUNDLE PRODUCT
 
